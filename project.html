@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchFinder | Find Your Next Watch</title>
+  <style>
+    :root { --ink:#10131b; --paper:#f7f4ed; --gold:#d7a73a; --muted:#69707c; --card:#ffffff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:var(--paper); }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:20px 7%; background:#10131b; color:white; }
+    .brand { font-family:Georgia, serif; font-size:25px; letter-spacing:1px; }
+    .brand span { color:var(--gold); }
+    nav a { color:white; text-decoration:none; margin-left:20px; font-size:14px; }
+    .hero { min-height:420px; padding:75px 7%; color:white; background:linear-gradient(105deg, rgba(16,19,27,.95), rgba(16,19,27,.68)), url('https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1600&q=80') center/cover; }
+    .eyebrow { color:var(--gold); font-size:12px; font-weight:bold; letter-spacing:2px; }
+    h1 { max-width:620px; margin:14px 0; font-family:Georgia, serif; font-size:clamp(38px, 6vw, 66px); line-height:1.04; }
+    .hero p { max-width:530px; line-height:1.6; color:#e5e5e5; }
+    .button { display:inline-block; margin-top:14px; padding:13px 20px; border:0; border-radius:4px; background:var(--gold); color:#151515; font-weight:bold; text-decoration:none; cursor:pointer; }
+    main { max-width:1180px; margin:auto; padding:55px 24px; }
+    .intro { text-align:center; max-width:690px; margin:0 auto 30px; }
+    h2 { font-family:Georgia, serif; font-size:32px; margin-bottom:8px; }
+    .intro p { color:var(--muted); line-height:1.6; }
+    .filters { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:28px 0 38px; }
+    .filter { border:1px solid #c9c5bd; background:white; border-radius:20px; padding:9px 15px; cursor:pointer; font-weight:bold; }
+    .filter.active, .filter:hover { background:var(--ink); color:white; border-color:var(--ink); }
+    .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+    .card { display:flex; flex-direction:column; padding:25px; min-height:270px; border:1px solid #e1ddd5; border-radius:8px; background:var(--card); box-shadow:0 7px 20px rgba(0,0,0,.05); }
+    .watch-icon { font-size:45px; }
+    .price { color:#9c741e; font-weight:bold; margin:18px 0 7px; }
+    .card h3 { font-family:Georgia, serif; font-size:22px; margin:0; }
+    .card p { color:var(--muted); font-size:14px; line-height:1.5; flex-grow:1; }
+    .shop { display:block; padding:10px 12px; border:1px solid var(--ink); border-radius:4px; color:var(--ink); text-align:center; text-decoration:none; font-size:14px; font-weight:bold; }
+    .shop:hover { background:var(--ink); color:white; }
+    .hidden { display:none; }
+    .finder { margin-top:65px; padding:35px; border-radius:9px; color:white; background:#161b25; text-align:center; }
+    .finder h2 { margin-top:0; }
+    .finder p { color:#d9dce1; }
+    .finder select { width:min(340px, 100%); margin:8px; padding:12px; border:0; border-radius:4px; font-size:15px; }
+    footer { padding:25px; background:#10131b; color:#b7bbc3; text-align:center; font-size:13px; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } nav a { margin-left:10px; } .hero { padding-top:55px; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">WATCH<span>FINDER</span></div>
+    <div><a href="#collections">Collections</a><a href="#quick-find">Quick Find</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">TIME, FOUND YOUR WAY</div>
+    <h1>A great watch exists at every budget.</h1>
+    <p>Browse hand-picked starting points, from everyday digital watches to collectible luxury timepieces. Choose a range, then go directly to listings.</p>
+    <a class="button" href="#collections">Explore by budget</a>
+  </header>
+
+  <main>
+    <section id="collections">
+      <div class="intro">
+        <h2>Find your range</h2>
+        <p>Prices are approximate. Each button opens a new search page where you can compare current availability, prices, and delivery options.</p>
+      </div>
+      <div class="filters" aria-label="Filter watches by price">
+        <button class="filter active" data-range="all">All watches</button>
+        <button class="filter" data-range="budget">Under ₹3,000</button>
+        <button class="filter" data-range="value">₹3,000 - ₹15,000</button>
+        <button class="filter" data-range="premium">₹15,000 - ₹1 lakh</button>
+        <button class="filter" data-range="luxury">₹1 lakh+</button>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-range="budget">
+          <div class="watch-icon">⌚</div><div class="price">UNDER ₹3,000</div><h3>Everyday essentials</h3>
+          <p>Reliable digital, sports, and casual watches for daily use.</p>
+          <a class="shop" target="_blank" rel="noopener" href="https://www.amazon.in/s?k=watches+under+3000">Shop budget watches</a>
+        </article>
+        <article class="card" data-range="budget">
+          <div class="watch-icon">◷</div><div class="price">UNDER ₹3,000</div><h3>Classic analogue</h3>
+          <p>Simple analogue designs with leather or metal straps.</p>
+          <a class="shop" target="_blank" rel="noopener" href="https://www.flipkart.com/search?q=analog+watches+under+3000">See analogue watches</a>
+        </article>
+        <article class="card" data-range="value">
+          <div class="watch-icon">◉</div><div class="price">₹3,000 - ₹15,000</div><h3>Smart &amp; active</h3>
+          <p>Fitness tracking, notifications, and durable sports models.</p>
+          <a class="shop" target="_blank" rel="noopener" href="https://www.amazon.in/s?k=smartwatch+under+15000">Explore smart watches</a>
+        </article>
+        <article class="card" data-range="value">
+          <div class="watch-icon">◴</div><div class="price">₹3,000 - ₹15,000</div><h3>Japanese favourites</h3>
+          <p>Popular Casio, Timex, Citizen, and Seiko entry-level styles.</p>
+          <a class="shop" target="_blank" rel="noopener" href="https://www.amazon.in/s?k=casio+seiko+watches">Browse Japanese watches</a>
+        </article>
+        <article class="card" data-range="premium">
+          <div class="watch-icon">◈</div><div class="price">₹15,000 - ₹1 LAKH</div><h3>Swiss &amp; mechanical</h3>
+          <p>Automatic movements and refined designs from established brands.</p>
+          <a class="shop" target="_blank" rel="noopener" href="https://www.ethoswatches.com/brands.html">Browse premium brands</a>
+        </article>
+        <article class="card" data-range="premium">
+          <div class="watch-icon">◌</div><div class="price">₹15,000 - ₹1 LAKH</div><h3>Statement pieces</h3>
+          <p>Dress watches, chronographs, and elevated everyday options.</p>
+          <a class="shop" target="_blank" rel="noopener" href="https://www.tatacliqluxury.com/watches/c-msh10">Explore premium watches</a>
+        </article>
+        <article class="card" data-range="luxury">
+          <div class="watch-icon">◆</div><div class="price">₹1 LAKH+</div><h3>Luxury icons</h3>
+          <p>Explore new luxury collections and find authorised retailers.</p>
+          <a class="shop" target="_blank" rel="noopener" href="https://www.rolex.com/watches">Explore Rolex watches</a>
+        </article>
+        <article class="card" data-range="luxury">
+          <div class="watch-icon">✦</div><div class="price">₹1 LAKH+</div><h3>Pre-owned treasures</h3>
+          <p>Compare listings for vintage and luxury pre-owned watches.</p>
+          <a class="shop" target="_blank" rel="noopener" href="https://www.chrono24.in/search/index.htm?query=luxury+watch">Search Chrono24</a>
+        </article>
+        <article class="card" data-range="luxury">
+          <div class="watch-icon">◉</div><div class="price">₹1 LAKH+</div><h3>High horology</h3>
+          <p>Discover exceptional craftsmanship and prestigious collections.</p>
+          <a class="shop" target="_blank" rel="noopener" href="https://www.patek.com/en/collection/all-models">View Patek Philippe</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="quick-find" class="finder">
+      <h2>Quick Watch Finder</h2>
+      <p>Select a budget and watch type. We will open a search tailored to your choice.</p>
+      <select id="budget" aria-label="Select budget">
+        <option value="under+3000">Under ₹3,000</option>
+        <option value="3000+to+15000">₹3,000 to ₹15,000</option>
+        <option value="15000+to+100000">₹15,000 to ₹1 lakh</option>
+        <option value="luxury+watches">₹1 lakh and above</option>
+      </select>
+      <select id="type" aria-label="Select watch type">
+        <option value="analog+watch">Analogue</option>
+        <option value="smartwatch">Smartwatch</option>
+        <option value="sports+watch">Sports</option>
+        <option value="automatic+watch">Automatic</option>
+        <option value="luxury+watch">Luxury</option>
+      </select><br>
+      <button class="button" id="findButton">Find my watch</button>
+    </section>
+  </main>
+
+  <footer>WatchFinder - Compare thoughtfully and buy from trusted sellers.</footer>
+
+  <script>
+    const filters = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.card');
+
+    filters.forEach(filter => {
+      filter.addEventListener('click', () => {
+        filters.forEach(button => button.classList.remove('active'));
+        filter.classList.add('active');
+        const selected = filter.dataset.range;
+        cards.forEach(card => card.classList.toggle('hidden', selected !== 'all' && card.dataset.range !== selected));
+      });
+    });
+
+    document.getElementById('findButton').addEventListener('click', () => {
+      const budget = document.getElementById('budget').value;
+      const type = document.getElementById('type').value;
+      window.open(`https://www.amazon.in/s?k=${type}+${budget}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
